@@ -1,0 +1,25 @@
+{
+  "name": "site",
+  "version": "1.0.0",
+  "description": "",
+  "main": "conteudo.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "live-server --port=3000 --host=127.0.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Quenzo88/Quenzo88.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Quenzo88/Quenzo88.github.io/issues"
+  },
+  "homepage": "https://github.com/Quenzo88/Quenzo88.github.io#readme",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

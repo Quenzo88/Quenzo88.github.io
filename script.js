@@ -5,14 +5,32 @@ const hero = buscar('.hero');
 const janela = buscar('dialog');
 const numero = n => String(n).padStart(2, '0');
 const ficha = p => p.tipo + ' / ' + p.ano;
-const anos = projetos.map(p => p.ano);
 document.title = perfil.nome + ' — Arquitetura e Urbanismo';
 buscar('h1').textContent = perfil.nome;
-buscar('#anos').textContent = [...new Set([Math.min(...anos), Math.max(...anos)])].join('—');
 for (const campo of ['bio','ferramentas','aviso','email']) {
   buscar('#' + campo).textContent = perfil[campo];
 }
-buscar('#email').href = 'mailto:' + perfil.email;
+const email = buscar('#email');
+let temporizador;
+
+email.addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(perfil.email);
+
+        email.textContent = 'Copiado! ✓';
+        email.classList.add('copiado');
+
+        clearTimeout(temporizador);
+
+        temporizador = setTimeout(() => {
+            email.textContent = perfil.email;
+            email.classList.remove('copiado');
+        }, 2000);
+
+    } catch (erro) {
+        alert('Não foi possível copiar. E-mail: ' + perfil.email);
+    }
+});
 
 let atual = 0;
 let aberto = 0;

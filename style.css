@@ -82,3 +82,41 @@ footer{font-size:11px}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
 }
+#email {
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+    width: fit-content;
+}
+
+#email::after {
+    content: ' ⧉';
+    font-size: 0.55em;
+    vertical-align: middle;
+}
+
+#email:hover {
+    color: var(--cor);
+    transform: translateX(6px);
+}
+
+#email.copiado {
+    color: var(--cor);
+    animation: confirmar 0.4s ease;
+}
+
+#email.copiado::after {
+    content: '';
+}
+
+@keyframes confirmar {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
