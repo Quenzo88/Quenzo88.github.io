@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Portfólio de arquitetura</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="conteudo.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body id="inicio">
+<header>
+<a class="marca" href="#inicio" aria-label="Portfólio, início">
+<svg viewBox="0 0 52 34" width="52" aria-hidden="true"><path d="M0 34V0h10l9 16 9-16h10L19 34 9 17v17zm26 0L46 0h6v34H42V18L33 34z"/></svg>
+<span>Portfólio<br><span id="anos"></span></span></a>
+<nav><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato ↗</a></nav>
+</header>
+<main>
+<div class="titulo"><h1></h1><div class="curso">Arquitetura <br>e Urbanismo</div></div>
+<section class="hero" aria-label="Projetos em destaque" aria-roledescription="carrossel">
+<div id="fotos"></div>
+<button class="abrir" aria-label="Ver projeto em destaque"></button>
+<div class="legenda" aria-live="polite"><small id="tipo"></small><h2 id="nome"></h2></div>
+<div class="controle"><span id="contador"></span><button id="voltar" aria-label="Projeto anterior">←</button><button id="avancar" aria-label="Próximo projeto">→</button></div>
+</section>
+<div class="rodapeFoto"><a href="#projetos">Explorar projetos ↓</a><div id="tracos"></div></div>
+<section id="projetos" class="bloco"><h2>Projetos selecionados</h2><div id="galeria"></div></section>
+<section id="sobre" class="bloco texto"><h2>Sobre</h2><div><p id="bio"></p><p id="ferramentas"></p></div></section>
+<section id="contato" class="bloco texto"><h2>Contato</h2><a id="email"></a></section>
+</main>
+<footer><span id="aviso"></span><a href="#inicio">Voltar ao topo ↑</a></footer>
+<dialog aria-labelledby="detalhe"><button id="fechar" aria-label="Fechar">×</button>
+<img id="ampliada" alt="">
+<article><small id="dados"></small><h2 id="detalhe"></h2><p id="conceito"></p><button id="seguinte">Próximo projeto →</button></article>
+</dialog>
+</body>
+</html>
