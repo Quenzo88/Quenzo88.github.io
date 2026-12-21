@@ -136,3 +136,30 @@ html{scroll-behavior:auto}*{animation:none!important;transition:none!important}
         transform: translateY(0);
     }
 }
+/* SEÇÃO DE CONTATO */
+
+.contatos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.contatos #email,
+.contatos .linkedin {
+    font-size: clamp(18px, 1.8vw, 32px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.linkedin {
+    display: inline-block;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.linkedin:hover {
+    color: var(--cor);
+    transform: translateX(6px);
+}
