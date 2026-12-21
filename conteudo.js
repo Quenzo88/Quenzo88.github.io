@@ -4,7 +4,7 @@ const perfil = {
   email: "marina.matsumae@usp.br",
   bio: "Sou estudante de Arquitetura e Urbanismo. Gosto de desenhar espaços a partir de pequenos gestos do cotidiano, como atravessar um pátio, sentar à sombra ou abrir uma janela para o jardim.",
   ferramentas: "AutoCAD · SketchUp · Revit · Photoshop",
-  aviso: "Portfólio demonstrativo"
+  aviso: "Portfólio"
 };
 
 // Copie um bloco inteiro entre chaves para adicionar outro projeto.

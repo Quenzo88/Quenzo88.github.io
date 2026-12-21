@@ -134,3 +134,83 @@ function paralaxe() {
 }
 window.addEventListener('scroll', paralaxe, {passive:true});
 movimento.addEventListener('change', paralaxe);
+// CURSOR PERSONALIZADO
+
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+const cursorText = document.querySelector('#cursor-text');
+
+const podeUsarCursor = window.matchMedia(
+    '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+);
+
+if (dot && ring && cursorText) {
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    let ringX = 0;
+    let ringY = 0;
+
+    let frame = null;
+
+    // Captura a posição do mouse
+    document.addEventListener('mousemove', (e) => {
+
+        if (!podeUsarCursor.matches) return;
+
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        if (!document.body.classList.contains('cursor-ativo')) {
+            ringX = mouseX;
+            ringY = mouseY;
+        }
+
+        document.body.classList.add('cursor-ativo');
+
+        dot.style.left = mouseX + 'px';
+        dot.style.top = mouseY + 'px';
+
+        if (frame === null) {
+            animarCursor();
+        }
+
+        // Identifica o elemento abaixo do mouse
+        const projeto = e.target.closest('.card, .abrir');
+        const link = e.target.closest('a, button');
+
+        ring.classList.toggle('projeto', !!projeto);
+        ring.classList.toggle('hover', !!link && !projeto);
+
+        cursorText.textContent = projeto ? 'VER' : '';
+    });
+
+    // Movimento suave do círculo
+    function animarCursor() {
+
+        ringX += (mouseX - ringX) * 0.15;
+        ringY += (mouseY - ringY) * 0.15;
+
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+
+        frame = requestAnimationFrame(animarCursor);
+    }
+
+    // Esconde o cursor quando sair da página
+    function esconderCursor() {
+        document.body.classList.remove('cursor-ativo');
+
+        cancelAnimationFrame(frame);
+        frame = null;
+    }
+
+    document.documentElement.addEventListener(
+        'mouseleave', esconderCursor
+    );
+
+    window.addEventListener('blur', esconderCursor);
+
+    podeUsarCursor.addEventListener('change', esconderCursor);
+}
